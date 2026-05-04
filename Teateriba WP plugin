@@ -1,0 +1,40 @@
+<?php
+/**
+ * Plugin Name: Kaspar Teateriba
+ * Version: 11.0
+ */
+
+add_action('admin_menu', function() {
+    add_menu_page('Teateriba', 'Teateriba', 'manage_options', 'kaspar-test', 'kaspar_seaded_leht', 'dashicons-megaphone');
+});
+
+function kaspar_seaded_leht() {
+    if (isset($_POST['ok'])) {
+        update_option('k_t', sanitize_text_field($_POST['k_t']));
+        update_option('k_b', sanitize_hex_color($_POST['k_b']));
+        echo '<div class="updated"><p>Salvestatud!</p></div>';
+    }
+    $t = get_option('k_t', 'Projektinädal on lahe');
+    $b = get_option('k_b', '#ff0000');
+    ?>
+    <div class="wrap">
+        <h1>Seaded</h1>
+        <form method="post">
+            Tekst: <input type="text" name="k_t" value="<?php echo esc_attr($t); ?>"><br><br>
+            Taust: <input type="color" name="k_b" value="<?php echo esc_attr($b); ?>"><br><br>
+            <input type="submit" name="ok" value="Salvesta">
+        </form>
+    </div>
+    <?php
+}
+
+add_action('wp_footer', function() {
+    $t = get_option('k_t', 'Projektinädal on lahe');
+    $b = get_option('k_b', 'purple'); // Alguses on lilla nagu pildil
+    ?>
+    <div style="background:<?php echo $b; ?> !important; color:white; position:fixed; top:0; left:0; width:100%; z-index:999999; text-align:center; padding:15px; font-weight:bold;">
+        <?php echo esc_html($t); ?>
+    </div>
+    <style> body { padding-top: 50px !important; } </style>
+    <?php
+});
